@@ -27,7 +27,7 @@ def delivery_report(err, msg):
 
 # Producer loop
 try:
-    while True:
+    for i in range(20):
         event_count += 1
 
         key_value = random.choice(user_keys)
@@ -56,6 +56,9 @@ try:
 
 except KeyboardInterrupt:
     print("Producer stopped by user")
+
+except Exception as e:
+    print(f"Errpr: {e}")
 
 finally:
     producer.flush()
