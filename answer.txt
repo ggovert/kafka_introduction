@@ -1,0 +1,16 @@
+Research Question
+
+- Bagaimana Kafka menentukan ke partition mana sebuah event dikirim berdasarkan key.
+- Jawaban: kafka akan menghitung hash dari key tersebut dan membagi dengan jumlah partition
+
+- Apa yang terjadi ketika dua consumer berada dalam satu consumer group.
+- Jawaban: topic messages akan dibagi antara consumer tersebut berdasarkan partisi. Kalau ada 3 partisi, maka 2 consumer akan membagi 3 partisi tersebut dan maksimal 3 consumer untuk 3 partisi tersebut, kalau ada lebih banyak consumer maka consumer tersebut menjadi idle.
+
+- Bagaimana pembagian data antar consumer yang diamati saat program dijalankan.
+- Jawaban: consumer 2 lebih banyak memproses data dibandingkan consumer 1, karena partition 2 dan 3 dibagi ke consumer 2
+
+- Saat kamu menjalankan Kafka mulai dari producer mengirim data hingga consumer memproses data, pada bagian mana kamu baru benar-benar memahami bagaimana alur data real-time bekerja?
+- Jawaban: saat melihat log dan menjalankan producer dan consumer secara bersamaan dan juga melihat kafka ui untuk melihat detail tetang consumer active dan berapa message yang dimiliki tiap partisi
+
+- Setelah kamu mencoba menjalankan lebih dari satu consumer dalam satu consumer group, apa yang kamu pahami tentang cara sistem membagi pekerjaan saat data yang diproses semakin banyak?
+- Jawaban: Kurang lebih mengerti, biasanya jumlah partisi dan consumer seharusnya sama, agar tidak ada consumer yang idle dan tidak ada partisi yang tidak diakses
